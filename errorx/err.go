@@ -18,6 +18,17 @@ type Err struct {
 	cause error
 }
 
+func NewStringErr(msg string, code ...int) *Err {
+	e := &Err{
+		msg:  msg,
+		code: 500,
+	}
+	if len(code) > 0 {
+		e.code = int32(code[0])
+	}
+	return e
+}
+
 func New(code int32, msg string) *Err {
 	return &Err{code: code, msg: msg}
 }
